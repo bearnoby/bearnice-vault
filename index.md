@@ -3,9 +3,9 @@
 ## Generated
 <!-- openclaw:wiki:index:start -->
 - Render mode: `obsidian`
-- Total pages: 108
+- Total pages: 109
 - Claims: 0
-- Sources: 56
+- Sources: 57
 - Entities: 24
 - Concepts: 9
 - Syntheses: 9
@@ -68,6 +68,7 @@
 - [[sources/bridge-assistant-b3367344-memory-dreaming-rem-2026-11-11-8d762459|Memory Bridge (assistant): dreaming / rem / 2026-11-11]]
 - [[sources/bridge-assistant-b3367344-memory-events-e6fed978f86e7360cd14feb17fecefbc-memory-host-events-jsonl-42268ca1|Memory Bridge (assistant): event journal]]
 - [[sources/bridge-assistant-b3367344-memory-2d62c497|Memory Bridge (assistant): MEMORY]]
+- [[sources/trip-16-dec-budapest|trip 16 dec budapest]]
 
 ### Entities
 - [[entities/people/bear|Bear]]
