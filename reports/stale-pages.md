@@ -3,14 +3,14 @@ pageType: report
 id: report.stale-pages
 title: Stale Pages
 status: active
-updatedAt: 2026-12-16T09:27:49.646Z
+updatedAt: 2026-12-18T12:18:05.924Z
 ---
 
 # Stale Pages
 
 ## Generated
 <!-- openclaw:wiki:stale-pages:start -->
-- Stale pages: 72
+- Stale pages: 73
 
 - [[entities/people/bear|Bear]]: aging (2026-11-11T15:00:00.000Z)
 - [[entities/bear-projects|Bear's projects]]: aging (2026-11-11T12:00:00.000Z)
@@ -79,9 +79,10 @@ updatedAt: 2026-12-16T09:27:49.646Z
 - [[entities/systems/backups|System: backups]]: aging (2026-11-11T14:00:00.000Z)
 - [[entities/systems/events-radar|System: events radar]]: aging (2026-11-11T14:00:00.000Z)
 - [[entities/systems/gig-radar|System: gig radar]]: aging (2026-11-11T14:00:00.000Z)
-- [[entities/systems/job-feed|System: job feed]]: aging (2026-11-11T14:00:00.000Z)
 - [[entities/systems/memory-and-vault|System: memory and vault]]: aging (2026-11-13T00:00:00.000Z)
 - [[entities/systems/morning-brief|System: morning brief]]: aging (2026-11-11T14:00:00.000Z)
+- [[entities/systems/ops-report|System: ops report]]: aging (2026-11-17T23:00:00.000Z)
 - [[entities/systems/runway|System: runway]]: aging (2026-11-11T17:12:48.000Z)
 - [[entities/systems/upgrades-and-builds|System: upgrades and builds]]: aging (2026-11-11T14:00:00.000Z)
+- [[entities/systems/website|System: website]]: aging (2026-11-17T23:00:00.000Z)
 <!-- openclaw:wiki:stale-pages:end -->
