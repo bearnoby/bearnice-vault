@@ -93,6 +93,7 @@ Writes a cover letter for a role on the [[entities/systems/job-board|job board]]
 - [[entities/systems/systems|Bearnice's systems]]
 - [[concepts/letter-taste|Letter taste]]
 - [[entities/systems/job-board|System: job board]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/taps|System: taps dispatcher]]
 - [[entities/systems/website|System: website]]
 <!-- openclaw:wiki:related:end -->

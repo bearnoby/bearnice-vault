@@ -85,6 +85,7 @@ The check wakes the follow-ups (`openclaw cron run`) when the set of pending wor
 - [[entities/systems/cover-letters|System: cover letters]]
 - [[entities/systems/discord-access|System: Discord access]]
 - [[entities/systems/job-feed|System: job feed]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/morning-brief|System: morning brief]]
 - [[entities/systems/runway|System: runway]]
 - [[entities/systems/taps|System: taps dispatcher]]

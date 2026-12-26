@@ -75,6 +75,7 @@ Answers "what can we go do in the next few days": one card per event in #events-
 ### Referenced By
 
 - [[entities/systems/systems|Bearnice's systems]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/morning-brief|System: morning brief]]
 - [[entities/systems/taps|System: taps dispatcher]]
 - [[entities/systems/website|System: website]]

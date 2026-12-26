@@ -12,7 +12,7 @@ sourceIds:
   - repo:scripts/ops-report.sh
   - repo:tools/ops
   - repo:tools/ops/README.md
-updatedAt: 2026-11-17T23:00:00.000Z
+updatedAt: 2026-12-26T12:00:00.000Z
 ---
 
 # System: ops report
@@ -49,10 +49,12 @@ One file that says how the whole system is doing, and an alert when something ch
 - `docs/JOBS.md` and `docs/CHANNELS.md` are generated from the live `ops.json` (`tools/ops/docs.mjs`; the command is in the header of `JOBS.md`) and are not edited by hand. Regenerate after adding, removing or rescheduling a job or channel.
 - If the gateway container is not running, `ops-report.sh` exits 1 and nothing is alerted from the host.
 - Unknown is not an alert: a section that fails produces no condition.
+- **Spend undercounts a little.** The agent-run figures come from run summaries (`model.completed` in `trajectory_runtime_events`); some DeepSeek job runs leave none and some DM runs a partial one, so December to 18 Dec read $1.31 low against the per-call transcript usage. OpenClaw also prices the heartbeat's alias `deepseek-v4-flash` at old rates ($0.14 in / $0.28 out per M), so the heartbeat shows about 60% of what DeepSeek bills; DeepSeek bills both names as `deepseek-flash` ($0.30 / $1.20 peak, half off-peak). The full audit is [[entities/systems/models-and-spend|Models and spend]].
 - The ops list and `docs/JOBS.md` show the heartbeat's model as "default model", while `config/openclaw.json` sets one for it (see [[entities/systems/heartbeat|Heartbeat]]). Check the live job if it matters.
 
 ## Change log
 
+- 2026-12-18 build/22-model-audit: gotcha on spend undercounting and the old DeepSeek alias price (found by the model audit; nothing changed in the report).
 - 2026-11-13 build/10-cover-letter-writer-overhaul: Spend rows renamed "Cover letters (Anthropic API)" (old Opus rows only) and "Cover letters (OpenRouter)" (Carbon and the reword); Fable letters through Claude Code cost nothing here.
 - 2026-11-11 Phase 4 site roll-out (`34c3231`): the `/ops/` page uses the site's shared shell and is linked from the footer.
 - 2026-11-11 Note written (V3) from the repo at `c076417` and the live job list of 11 Nov.
@@ -68,5 +70,6 @@ One file that says how the whole system is doing, and an alert when something ch
 
 - [[entities/systems/systems|Bearnice's systems]]
 - [[entities/systems/backups|System: backups]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/website|System: website]]
 <!-- openclaw:wiki:related:end -->

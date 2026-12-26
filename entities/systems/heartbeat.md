@@ -71,6 +71,7 @@ Bear's DM only, at most one message per heartbeat. Quiet hours are 23:00 to 09:0
 ### Referenced By
 
 - [[entities/systems/systems|Bearnice's systems]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/ops-report|System: ops report]]
 - [[entities/systems/runway|System: runway]]
 - [[entities/systems/upgrades-and-builds|System: upgrades and builds]]

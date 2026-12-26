@@ -8,7 +8,7 @@ aliases:
   - systems index
 sourceIds:
   - repo:docs/VAULT.md
-updatedAt: 2026-11-24T01:00:00.000Z
+updatedAt: 2026-12-26T12:00:00.000Z
 ---
 
 # Bearnice's systems
@@ -33,7 +33,8 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 - [[entities/systems/runway|Runway]]: where Bear will be, his stay clocks, travel decisions. Job `bearnice-runway`.
 - [[entities/systems/morning-brief|Morning brief]]: the 10:00 post in #daily-brief. Job `bearnice-morning-brief`.
 - [[entities/systems/heartbeat|Heartbeat]]: her check-in every 2 hours (mail, To Do, trips, builds). Job `heartbeat-assistant`.
-- [[entities/systems/upgrades-and-builds|Upgrades and builds]]: Sunday ideas, briefs, the build runner. Job `bearnice-upgrades`, root cron `builder/runner.py`.
+- [[entities/systems/upgrades-and-builds|Upgrades and builds]]: Bear's requests become briefs; the build runner builds them (the Sunday ideas run was retired on 18 Dec 2026). Root cron `builder/runner.py`.
+- [[entities/systems/models-and-spend|Models and spend]]: which model runs each part, what it costs at API rates, and what it would cost on the other current models. No job of its own.
 - [[entities/systems/taps|Taps dispatcher]]: one 10-minute pass over Bear's taps on all cards. Job `bearnice-taps`.
 - [[entities/systems/memory-and-vault|Memory and vault]]: `MEMORY.md`, daily notes, dreaming, this vault and its sync. Job `Memory Dreaming Promotion`, `bearnoby-vault-sync.timer`.
 - [[entities/systems/backups|Backups]]: nightly push of her workspace to a private repo. `bearnoby-memory-backup.timer`.
@@ -50,6 +51,7 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 
 ## Change log
 
+- 2026-12-18 build/22-model-audit: Models and spend note added; the upgrades line drops the Sunday run.
 - 2026-11-24 build/17-letters-adhoc-and-speed: cover letters line names the wake job and the taste page.
 - 2026-11-23 build/15-discord-read-access: Discord access note added.
 - 2026-11-11 Notes started (V3): this page and the job feed, job board and cover letters notes.

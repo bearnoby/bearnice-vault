@@ -68,5 +68,6 @@ A model run at 10:00 where Bear is: Bearnice reads his day from the systems arou
 - [[syntheses/decision-morning-brief-design|Decision: the morning brief]]
 - [[entities/systems/events-radar|System: events radar]]
 - [[entities/systems/gig-radar|System: gig radar]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/runway|System: runway]]
 <!-- openclaw:wiki:related:end -->

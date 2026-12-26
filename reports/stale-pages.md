@@ -3,14 +3,14 @@ pageType: report
 id: report.stale-pages
 title: Stale Pages
 status: active
-updatedAt: 2026-12-18T12:18:05.924Z
+updatedAt: 2026-12-26T15:24:53.994Z
 ---
 
 # Stale Pages
 
 ## Generated
 <!-- openclaw:wiki:stale-pages:start -->
-- Stale pages: 73
+- Stale pages: 75
 
 - [[entities/people/bear|Bear]]: aging (2026-11-11T15:00:00.000Z)
 - [[entities/bear-projects|Bear's projects]]: aging (2026-11-11T12:00:00.000Z)
@@ -77,12 +77,14 @@ updatedAt: 2026-12-18T12:18:05.924Z
 - [[entities/people/neta|Neta]]: aging (2026-11-11T15:00:00.000Z)
 - [[entities/places/stuttgart-airport|Stuttgart Airport (STR)]]: aging (2026-11-11T15:00:00.000Z)
 - [[entities/systems/backups|System: backups]]: aging (2026-11-11T14:00:00.000Z)
+- [[entities/systems/cover-letters|System: cover letters]]: aging (2026-11-24T01:00:00.000Z)
+- [[entities/systems/discord-access|System: Discord access]]: aging (2026-11-23T21:00:00.000Z)
 - [[entities/systems/events-radar|System: events radar]]: aging (2026-11-11T14:00:00.000Z)
 - [[entities/systems/gig-radar|System: gig radar]]: aging (2026-11-11T14:00:00.000Z)
-- [[entities/systems/memory-and-vault|System: memory and vault]]: aging (2026-11-13T00:00:00.000Z)
+- [[entities/systems/heartbeat|System: heartbeat]]: aging (2026-11-23T21:00:00.000Z)
+- [[entities/systems/job-board|System: job board]]: aging (2026-11-23T21:55:00.000Z)
 - [[entities/systems/morning-brief|System: morning brief]]: aging (2026-11-11T14:00:00.000Z)
-- [[entities/systems/ops-report|System: ops report]]: aging (2026-11-17T23:00:00.000Z)
 - [[entities/systems/runway|System: runway]]: aging (2026-11-11T17:12:48.000Z)
-- [[entities/systems/upgrades-and-builds|System: upgrades and builds]]: aging (2026-11-11T14:00:00.000Z)
+- [[entities/systems/taps|System: taps dispatcher]]: aging (2026-11-24T01:00:00.000Z)
 - [[entities/systems/website|System: website]]: aging (2026-11-17T23:00:00.000Z)
 <!-- openclaw:wiki:stale-pages:end -->

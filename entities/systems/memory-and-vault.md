@@ -14,7 +14,7 @@ sourceIds:
   - repo:scripts/vault-sync.sh
   - repo:config/openclaw.json
   - repo:agents/assistant/skills/vault/SKILL.md
-updatedAt: 2026-11-13T00:00:00.000Z
+updatedAt: 2026-12-26T12:00:00.000Z
 ---
 
 # System: memory and vault
@@ -50,6 +50,7 @@ None. Bear reads and edits the vault in Obsidian after a `git pull`; the ops ale
 ## Gotchas
 
 - **The provenance taint is sticky.** Content from the web, an email, the browser or session history marks everything she writes afterwards as untrusted, and an untrusted `MEMORY.md` is silently dropped from her prompt. So "remember X" is written to `MEMORY.md` first in the turn, before any lookup; otherwise it goes in today's note and dreaming promotes it. The old custom nightly rewrite (`bearnice-reflection`) caused it by reading session histories and was retired for stock dreaming. To clear it, delete the row `core:memory-artifact-provenance` for `MEMORY.md` in `plugin_state_entries` (done once on 10 Nov; the copy is in `/root/archive/`). Which run tainted it is not known.
+- **Dreaming's run record says Sonnet.** `cron runs` for `Memory Dreaming Promotion` names `claude-sonnet-5-5` (the agent's model, on a wrapper turn that uses no tokens). The diary entries are written by `dreaming.model` (`deepseek/deepseek-flash`), and those calls are not logged anywhere, so their cost is an estimate (under $0.50 a month).
 - Vault files belong to UID 1000. A root session writing a note runs `chown 1000:1000` on it, or the next compile cannot rewrite its `## Related` block.
 - Pages outside `entities/`, `concepts/`, `syntheses/`, `sources/` and `reports/` are ignored by the compiler and by search, without a warning.
 - The compiler never deletes a page it did not create; compile and lint run only when someone runs them.
@@ -57,6 +58,7 @@ None. Bear reads and edits the vault in Obsidian after a `git pull`; the ops ale
 
 ## Change log
 
+- 2026-12-18 build/22-model-audit: gotcha on dreaming's model label (nothing changed).
 - 2026-11-11 Each vault sync now ends by rebuilding `site/data/vault.json` for the `/vault/` page (`tools/vault-page/build.mjs`, run in the gateway container; best effort, never changes the sync result) (`dce6bde`). See [[entities/systems/website|System: website]].
 - 2026-11-11 Note written (V3) from the repo at `c076417` and the live job list of 11 Nov.
 - 2026-11-11 `wiki_*` tools added to `tools.alsoAllow` (`85dcb60`); build sessions keep these notes (`ae97ee5`).
@@ -73,6 +75,7 @@ None. Bear reads and edits the vault in Obsidian after a `git pull`; the ops ale
 
 - [[entities/systems/systems|Bearnice's systems]]
 - [[entities/systems/backups|System: backups]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/ops-report|System: ops report]]
 
 ### Related Pages

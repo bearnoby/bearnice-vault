@@ -73,4 +73,5 @@ Finds jobs for Bear's move to Europe and keeps the best ones as cards in #job-hu
 
 - [[entities/systems/systems|Bearnice's systems]]
 - [[entities/systems/job-board|System: job board]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 <!-- openclaw:wiki:related:end -->

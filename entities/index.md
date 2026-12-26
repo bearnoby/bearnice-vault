@@ -20,6 +20,7 @@
 - [[entities/systems/job-board|System: job board]]
 - [[entities/systems/job-feed|System: job feed]]
 - [[entities/systems/memory-and-vault|System: memory and vault]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 - [[entities/systems/morning-brief|System: morning brief]]
 - [[entities/systems/ops-report|System: ops report]]
 - [[entities/systems/runway|System: runway]]

@@ -75,4 +75,5 @@ Reads the whole of Bearnoby Personal and Bear's DM. Writes only through `message
 ### Related Pages
 
 - [[entities/systems/memory-and-vault|System: memory and vault]]
+- [[entities/systems/models-and-spend|System: models and spend]]
 <!-- openclaw:wiki:related:end -->
