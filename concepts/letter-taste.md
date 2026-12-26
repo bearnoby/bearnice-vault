@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-12-26T21:54:40.488Z
+updatedAt: 2026-12-26T22:16:38.854Z
 ---
 
 # Letter taste
@@ -24,6 +24,7 @@ Bear's standing preferences for everything the letters writer writes for him: co
 - Don't over-claim: no stretching what I did to fit the ad.
 - When my own AI tool use is relevant, frame it as real enthusiasm (I build things with Claude Code, so I believe in the mission), not as professional expertise.
 - Lead with the fact that best matches the role, and tie every other fact to the ad; no stand-alone facts.
+- Don't describe my fit as "the closest match in my background" or with similar hedges that concede ground; state the match directly.
 
 ## Notes
 <!-- openclaw:human:start -->
