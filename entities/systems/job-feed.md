@@ -10,18 +10,20 @@ aliases:
 sourceIds:
   - repo:tools/job-sources
   - repo:jobs/bearnice-job-sources.yaml
-updatedAt: 2026-12-18T03:45:00.000Z
+updatedAt: 2026-12-26T22:30:00.000Z
 ---
 
 # System: job feed
 
-Finds jobs for Bear's move to Europe and keeps the best ones as cards in #job-hunt. A fetch with no model pulls company boards, job boards and forwarded job-alert mail into a pool; Claude Sonnet 5.5 grades each new job once (0-100, Batch API); a feed step with no model keeps the top 24 A and B cards in the channel. What happens after a tap is the [[entities/systems/job-board|job board]]. Hub: [[entities/systems/systems|Bearnice's systems]].
+Finds jobs for Bear's move to Europe (and, ranked lower, in his home markets the US and Australia) and keeps the best ones as cards in #job-hunt. A fetch with no model pulls company boards, job boards and forwarded job-alert mail into a pool; Claude Sonnet 5.5 grades each new job once (resume fit 0-50, Batch API) and the rest of the 0-100 score is arithmetic; a feed step with no model keeps the top 24 A and B cards in the channel. What happens after a tap is the [[entities/systems/job-board|job board]]. Hub: [[entities/systems/systems|Bearnice's systems]].
 
 ## Files
 
 - Repo `tools/job-sources/`: `run.sh` (the job: fetch, grade, feed; each step runs even if the one before failed), `fetch.mjs` (sources, dedupe, screening, pool), `grade.mjs` (Sonnet batch), `score.mjs` (the arithmetic and its defaults), `feed.mjs` (cards and the status message). Tests in `tools/job-sources/test/`. One npm dependency, `@anthropic-ai/sdk`.
 - Repo `jobs/bearnice-job-sources.yaml`; her skills `job-scout` ("The feed runs itself", "Your part in the feed") and `scout-now`.
-- Her workspace `jobs/`: `profile.json` (what he wants; `phase` is `europe-first`), `companies.json` (employers; a `board` there makes the fetch poll it: 45 of 63 have one), `sources.json`, `grading.json` (weights, bands A 75, B 60), `pool.json` (found jobs, grades, `last_run`, `sources` (per source: `last_ok`, `last_full`, `countries` done, `pending` countries left for the next run, `blocked` since when), `grading.log`, `grading.spent_usd`, `feed.status_message_id`), `seen.json` (each card is a listing with `status: new`, `message_id`, `pool_key`, `score`).
+- Her workspace `jobs/`: `profile.json` (what he wants; `phase` is `europe-first`), `companies.json` (employers; a `board` there makes the fetch poll it: 45 of 64 have one; `us_ok` or `bear_named` make an employer "named" for the US/Australia place points), `sources.json` (`countries` `tier1`-`tier4`, `hard_no_places`, `sectors_liked`, `board.max_interested` for the [[entities/systems/job-board|job board]]), `grading.json` (the score, below; bands A 75, B 60), `pool.json` (found jobs, grades, `last_run`, `sources` (per source: `last_ok`, `last_full`, `countries` done, `pending` countries left for the next run, `blocked` since when), `grading.log`, `grading.spent_usd`, `feed.status_message_id`), `seen.json` (each card is a listing with `status: new`, `message_id`, `pool_key`, `score`).
+- The score (`grading.json`, Bear's weights of 26 Dec 2026; defaults in `score.mjs`): fit 50 (Sonnet); place 15 (tier 1 15, tier 2 12, remote 10, tier 3 7, tier 4 3; US/Australia 0, or 5 from a named employer); sector 10 (preferred 10, adjacent 5; HFT is adjacent); level 10 (senior 10, plain/II 5, staff 0); visa route 10 (stated 10, registered or likely 8, `board_flag` 8 for an arbeitnow sponsorship tick, US/Australia always 5, unknown 0); recency 5 (posted today 5, within 7 days 4, 14 days 3, 30 days 2, older 0, no date 2). Tiers today: 1 NL NO SE DE DK CH; 2 BE FR FI LU; 3 GB ES PT AT PL CZ HU RO; 4 IE. A country in no tier is not searched (remote roles apart).
+- Pool job fields from this build: `sponsor_flag` (`arbeitnow`: in its `?visa_sponsorship=true` list), `home` (`US`/`AU`) and `home_preferred`, `card_content` (the card's text as posted, to spot a changed score), status `closed` (a LinkedIn ad no longer taking applications; never graded or shown).
 - Env (gateway): `ANTHROPIC_API_KEY`, `JOB_GRADER_MODEL` (default `claude-sonnet-5-5`), `AGENTMAIL_API_KEY`, `AGENTMAIL_INBOX`, `DISCORD_BOT_TOKEN_BEARNICE`, `DISCORD_CHANNEL_JOB_HUNT`, `JOB_SOURCES_DIR`.
 
 ## Jobs
@@ -34,7 +36,7 @@ Finds jobs for Bear's move to Europe and keeps the best ones as cards in #job-hu
 
 ## Discord
 
-- #job-hunt (text): up to 24 cards, best last, plus one status message edited each run (feed size, pool, last fetch's funnel, failed sources; each failed line ends with how many countries are left and the source's last full fetch). `feed.size`, `bump_margin` (3) and `max_per_company` (3) are code defaults.
+- #job-hunt (text): up to 24 cards, best last, plus one status message edited each run (feed size, pool, last fetch's funnel, failed sources, each failed line ending with how many countries are left and the source's last full fetch, and `⭐ Board: n of 10 starred` with any stars waiting). A card: title and company; place, date, salary; `✈️ route (sponsorship word)` (a flagged arbeitnow job says "sponsorship ticked on arbeitnow, unverified"); `🎯 82/100 A · fit 40/50 · place 15/15 · sector 5/10 · level 10/10 · visa 8/10 · fresh 4/5`; the why; the link. Each run edits a card whose text changed (recency decays, weights or tiers change), so its numbers are today's. Stars waiting for room on the board stay here with ⏳ and don't take a feed slot. `feed.size`, `bump_margin` (3) and `max_per_company` (3) are code defaults.
 
 ## How to check it
 
@@ -42,7 +44,8 @@ Finds jobs for Bear's move to Europe and keeps the best ones as cards in #job-hu
 - `pool.json` `last_run`: `at` within the last 2 hours between 10:00 and 22:00, `failed` empty. From the repo root: `python3 -c 'import json;r=json.load(open("agents/assistant/jobs/pool.json"))["last_run"];print(r["at"],r["funnel_line"],r["failed"])'`
 - Without writing anything: `docker exec openclaw-gateway node /home/node/tools/job-sources/fetch.mjs --dry-run --only=<source>` (add `--why=<source>` for each posting's fate) and `node /home/node/tools/job-sources/feed.mjs --dry-run`.
 - A source that stopped early: `pool.json` `sources["<name>"].pending` lists the countries the next run will do; `last_full` is when it last answered for every country.
-- Grading spend is `pool.json` `grading.spent_usd` ($1.99 in total on 11 Nov) and the Spend section of `/ops/`.
+- Grading spend is `pool.json` `grading.spent_usd` ($1.99 in total on 11 Nov, $15.73 on 26 Dec) and the Spend section of `/ops/`. The full re-pull of 26 Dec (1,331 jobs) cost $1.64.
+- LinkedIn: the grader's line `ad text fetched for N`; `grader: N LinkedIn ads no longer take applications: closed`; `grader: LinkedIn refused 3 times running` means it stopped for the run. Mail: `mail <added>/<postings>` in the per-source counts; 0 postings for days while alerts arrive means the alert layout changed again (test with `parseLinkedIn` on one message).
 
 ## Gotchas
 
@@ -56,8 +59,15 @@ Finds jobs for Bear's move to Europe and keeps the best ones as cards in #job-hu
 - Mail: only messages whose sender or subject matches LinkedIn, ReLocue, "job" or "Fwd" are read; re-reading one is harmless.
 - The job's time zone follows Bear: `crons.sh` sets it from `travel.json` on each deploy, and she re-times it with `automations` when he moves (AGENTS.md).
 
+- arbeitnow: the API never sends `visa_sponsorship`; `?visa_sponsorship=true` is a real filter, but the tick is the employer's own and about 70% of its jobs carry it (only about 1 in 5 of those ads mention visa or relocation). It holds only about a week of jobs (some 20 pages) and is only roughly newest first, so a read stops when most of a page is older than `since`; the fetch reads both lists, up to 30 pages each.
+- LinkedIn alerts: since about 9 Dec 2026 the mail's text is blocks of title / company / place / tag lines / `View job: <link>`; until 26 Dec every alert parsed to 0 jobs. The tag lines (`Fast growing`, `This company is actively hiring`, `Apply with resume & profile`, connections) must be dropped or they read as the place. Alerts name small towns: a town missing from `CITIES` in `fetch.mjs` makes the job off-location.
+- LinkedIn ad text: the public job page answers this host with 999, so the grader reads the guest endpoint `jobs-guest/jobs/api/jobPosting/<id>`, 6-9 s apart, at most 40 a run; it 429s now and then (wait 30-40 s, retry; 3 refusals in a row stop it for the run) and the ads not read wait ungraded. Unofficial: if LinkedIn blocks it for good, those jobs are graded from title and company. The apply link is behind sign-in and is not used (never log in as Bear).
+- US and Australia: since 26 Dec every company board is read for both (Amazon, Microsoft and Workday search them as countries, so those sources take longer and resume more often). A home-market job is never a `no_sponsorship` reject and is track D.
+- Tiers: the feed re-tiers every pool job from `sources.json` `countries` each run, so a tier change needs nothing else. Weights in `grading.json` likewise. Changing the sector lists needs a regrade (Sonnet picks the class) or a relabel of `grade.sector_class`, as done for the 7 HFT jobs.
+
 ## Change log
 
+- 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: arbeitnow's sponsorship filter tags jobs (`sponsor_flag`, `flagged`, 8 route points); arbeitnow read in full; full reset (24 untapped cards and 110 starred-only roles cleared, pool emptied, re-pulled since 26 Nov and regraded, $1.64; backups `*.bak-20261226-reset`, removed listings in `jobs/reset-20261226-removed.json`); score reworked (level, recency 0-5, HFT adjacent, place tier 4, US/Australia from any employer); cards show the whole score and are edited when it changes; tiers re-applied each run; LinkedIn's new alert layout read (238 jobs caught up) and LinkedIn ad text from the guest endpoint, closed LinkedIn ads not graded.
 - 2026-12-18 build/18-job-source-429s: Workday over HTTP/2 (Cloudflare refused HTTP/1.1) and no 40-per-country cap; Microsoft keeps its session cookie and every country has a name (no more "undefined"); a 429 no longer skips the rest of a source; sources resume where they stopped (`pending`), with the last full fetch in the failed line. First full run: all five fixed sources fetched, 132 new jobs.
 - 2026-11-11 Note written (V3) from the repo at `c076417` and read-only server checks.
 - 2026-11-10 `normCo` keeps "B.V." out of the dedupe key (R3, `e7756f3`); moved to `jobs/bearnice-job-sources.yaml` (`26166ca`); ported to `tools/lib` (`9498337`).

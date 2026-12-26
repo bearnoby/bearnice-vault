@@ -11,7 +11,7 @@ sourceIds:
   - repo:tools/job-board
   - repo:jobs/bearnice-job-board-followups.yaml
   - repo:tools/taps
-updatedAt: 2026-11-23T21:55:00.000Z
+updatedAt: 2026-12-26T22:30:00.000Z
 ---
 
 # System: job board
@@ -31,7 +31,7 @@ Turns Bear's taps on the [[entities/systems/job-feed|job feed]] cards into a rec
 
 | Job | Schedule | Model | Posts to |
 |---|---|---|---|
-| `bearnice-taps`, handler `job-board` | every 10 min (8 min limit, lock taken over after 60 min) | none | #job-hunt, #job-board |
+| `bearnice-taps`, handler `job-board` | every 2 min (8 min limit, lock taken over after 60 min) | none | #job-hunt, #job-board |
 | `bearnice-job-board-followups` | 09:30 Bear's time, and woken by the check | `deepseek/deepseek-flash`, thinking high, isolated, no announce | #job-hunt, #job-board (message tool) |
 
 The check wakes the follow-ups (`openclaw cron run`) when the set of pending work changes, again every 30 minutes while it is unchanged, at most 3 times; then it waits for 09:30.
@@ -40,16 +40,18 @@ The check wakes the follow-ups (`openclaw cron run`) when the set of pending wor
 
 - #job-hunt (text): the feed cards. The check seeds ⭐ 📨 ❌; ❌ beats 📨 beats ⭐; ❌ deletes the card.
 - #job-board (forum): one post per role that is interested, applied, interviewing or offer, with 📨 ❌ (📨 = applied; ❌ or deleting the post = passed).
+- **At most 10 ⭐ on the board** (Bear, 26 Dec 2026; `board.max_interested` in `jobs/sources.json`, default 10 in `check.mjs`). A star past that keeps its card in #job-hunt with ⏳, status `interested` and `star_queued` (when it started waiting). When a ⭐ post clears (❌ passes it, 📨 makes it applied), the oldest waiting star moves up in the same pass (promotion runs again after the board loop). 📨, 🎤 and 🎉 are never capped; removing the ⭐ takes a card out of the queue. Follow-ups start only once the post exists. The check's report has `starred: "n/10"` and `waiting`.
 - **Passed means gone, however it's set** (❌ on card, post or a duplicate post, a reply, a rejection): every pass deletes the post of a passed role. `board_removed` is written only after the delete worked and means "should be gone": each pass lists the forum's open and archived posts and deletes any still standing for such a role. A refused delete fails the handler (shows on /ops/) and is retried next pass.
 - Rejections also get an archived 🚫 record post (tag `rejected`, `archive_post_id`), made by her `archive-rejection.mjs`. The check never touches those. Closed roles (ad down) stay up until he taps ❌; Bear decided 23 Nov not to auto-clear them, as the "ad is down" reading isn't reliable. Tags: one status (⭐ 📨 🎤 🎉) plus one track (A sponsored, B remote, C contract, D US), resolved by name each run. Bear retagging 🎤 or 🎉 sets that status (`status_source: tag`). Bearnice answers there only when @mentioned (`requireMention` on the forum).
 
 ## How to check it
 
-- `agents/assistant/taps/state.json`: `handlers.job-board.failures` 0 and `last_ok` within 10 minutes.
+- `agents/assistant/taps/state.json`: `handlers.job-board.failures` 0 and `last_ok` within 2 minutes (a pass took about 37 s on 26 Dec with 50 posts).
 - `docker exec openclaw-gateway node /home/node/tools/job-board/check.mjs --dry-run`: reads Discord, writes nothing; `pending` lists follow-up work still owed (`<id>:star`, `:applied`, `:case`); `removed` lists roles whose posts a live pass would delete (should be empty between passes, apart from fresh taps).
 - Tests: `node --test tools/job-board/test/*.test.mjs` (host Node 22 needs the glob).
 - On 23 Nov after the build: 106 open posts, 10 archived 🚫 records, no post left for a passed role, no duplicates.
 - `openclaw cron list --all --json`: `bearnice-job-board-followups` `state.lastStatus`.
+- On 26 Dec after the reset: 200 listings kept (149 passed, 35 applied, 16 closed); the 110 starred-only roles and their posts were removed (copies in `jobs/reset-20261226-removed.json`) so they can come back if still listed. By that evening he had starred 8 new roles (8 of 10).
 - On 11 Nov: 87 listings (36 interested, 24 new, 19 passed, 7 applied, 1 closed), 44 posts on the board.
 
 ## Gotchas
@@ -64,6 +66,7 @@ The check wakes the follow-ups (`openclaw cron run`) when the set of pending wor
 
 ## Change log
 
+- 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: at most 10 ⭐ on the board, the rest wait on their card with ⏳ and move up oldest first; the taps pass runs every 2 minutes; reset: 110 starred-only roles and 24 untapped cards removed from `seen.json` (their posts and cards deleted), acted-on roles untouched.
 - 2026-11-23 build/16-board-passed-removal: passed means gone however it's set; `board_removed` only after a real delete and re-verified each pass against open and archived posts; ❌ on duplicate posts counts; `archive-rejection.mjs` sets passed and leaves deleting to the check; 14 stuck or tapped posts cleared on the first pass.
 - 2026-11-13 build/10-cover-letter-writer-overhaul: Catawiki re-linked to its surviving board post (it was stuck as passed); duplicate-post gotcha recorded. No code change.
 - 2026-11-11 Phase 4 site roll-out (`34c3231`): the job hunt page moved to `/jobs/`; `jobs.json` is no longer committed.

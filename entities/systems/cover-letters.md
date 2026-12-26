@@ -12,7 +12,7 @@ sourceIds:
   - repo:tools/letters
   - repo:tools/taps
   - repo:scripts/letters-writer.py
-updatedAt: 2026-11-24T01:00:00.000Z
+updatedAt: 2026-12-26T22:30:00.000Z
 ---
 
 # System: cover letters
@@ -27,8 +27,8 @@ Writes a cover letter for a role on the [[entities/systems/job-board|job board]]
    - `fable`: the gateway has no Claude Code, so `cli-bridge.mjs` writes `jobs/letters/queue/<id>.request.json`; the host unit `bearnoby-letters-writer.path` starts `scripts/letters-writer.py`, which runs `claude -p --model fable --system-prompt-file <tmp>` with no tools, no MCP, no settings, in an empty folder, and writes `<id>.response.json`. Waits up to 12 minutes. A call takes 15-25 s.
    - `carbon`: OpenRouter, `google/gemini-4-carbon`, about $0.15 a draft.
 4. Checks (`draft.mjs check`, `letter.mjs`): letter format with the caps role line, 150-400 words (the prompt still aims for about 200), no em dashes, no machine-sounding phrase. Nothing about what the letter says. A failing draft goes back up to twice. Then `reword.mjs` (DeepSeek) rewords the paragraphs; kept only if it still passes.
-5. The draft is posted in the role's post with its notes (where each fact came from), word count and "Written by Fable." (or Gemini Carbon). His replies, picked up within a minute by `bearnice-letters-wake` (`wake.mjs`: one Discord call for the guild's active threads, then the watch for posts with something new) or by the 10-minute pass: "good"/"approved" makes the PDF (`finalize.mjs`, `build.mjs`); a pasted letter ("Dear ...", 120+ words) becomes the PDF verbatim, whatever its length (the word range is only reported on his own words; one page is still required); "thanks", an emoji or a bare link get 👍 and no model; any other notes (several in a row go as one request, with his earlier notes in the post as context) go to the writer, which writes a letter (a first one in a post with none), revises it with one line on what changed, writes application answers or a message to copy (recruiter, LinkedIn, intro, follow-up, reply), or leaves it alone. 👀 sits on his message while the writer works, then ✏️ (result) or 🤷 (not a request; the writer's reason is posted when it gave one). Writer down: the message stays unhandled, he is told once and the next pass retries. A text file on his message (Discord turns a paste over 2,000 characters into message.txt) is read as part of it.
-6. Taste: when a correction holds for every role, the writer proposes a rule; the post asks "📌 Remember this for every role?" with a ✅, and his tap (seen by the 10-minute pass) appends it to [[concepts/letter-taste|Letter taste]] (`vault/concepts/letter-taste.md`, bullets under "## Taste"). He edits that page in Obsidian; untapped proposals drop after 7 days.
+5. The draft is posted in the role's post with its notes (where each fact came from), word count and "Written by Fable." (or Gemini Carbon). His replies, picked up within a minute by `bearnice-letters-wake` (`wake.mjs`: one Discord call for the guild's active threads, then the watch for posts with something new) or by the 2-minute pass: "good"/"approved" makes the PDF (`finalize.mjs`, `build.mjs`); a pasted letter ("Dear ...", 120+ words) becomes the PDF verbatim, whatever its length (the word range is only reported on his own words; one page is still required); "thanks", an emoji or a bare link get 👍 and no model; any other notes (several in a row go as one request, with his earlier notes in the post as context) go to the writer, which writes a letter (a first one in a post with none), revises it with one line on what changed, writes application answers or a message to copy (recruiter, LinkedIn, intro, follow-up, reply), or leaves it alone. 👀 sits on his message while the writer works, then ✏️ (result) or 🤷 (not a request; the writer's reason is posted when it gave one). Writer down: the message stays unhandled, he is told once and the next pass retries. A text file on his message (Discord turns a paste over 2,000 characters into message.txt) is read as part of it.
+6. Taste: when a correction holds for every role, the writer proposes a rule; the post asks "📌 Remember this for every role?" with a ✅, and his tap (seen by the 2-minute pass) appends it to [[concepts/letter-taste|Letter taste]] (`vault/concepts/letter-taste.md`, bullets under "## Taste"). He edits that page in Obsidian; untapped proposals drop after 7 days.
 
 ## Files
 
@@ -44,7 +44,7 @@ Writes a cover letter for a role on the [[entities/systems/job-board|job board]]
 
 | Job | Schedule | Model | Posts to |
 |---|---|---|---|
-| `bearnice-taps`, handler `letters` (last in the pass) | every 10 min; no time limit, lock taken over after 180 min | Fable via Claude Code (default) or Gemini 4 Carbon; DeepSeek reword; at most 4 writer calls a pass | #job-board posts |
+| `bearnice-taps`, handler `letters` (last in the pass) | every 2 min; no time limit, lock taken over after 180 min | Fable via Claude Code (default) or Gemini 4 Carbon; DeepSeek reword; at most 4 writer calls a pass | #job-board posts |
 | `bearnice-letters-wake` | every minute; the letters only for posts with a new message, never the ✍️ taps or taste taps; shares `taps/letters.lock` | none unless he wrote; then as above | #job-board posts |
 | `bearnoby-letters-writer.path` (host systemd) | when a request file appears | Fable via `claude -p` | nothing (writes the response file) |
 
@@ -64,7 +64,7 @@ Writes a cover letter for a role on the [[entities/systems/job-board|job board]]
 ## Gotchas
 
 - Fable runs on Bear's Claude subscription: about 78,000 tokens a call, mostly read from the prompt cache since 24 Nov. If Claude Code is signed out or out of quota, the post says the writer didn't answer (once) and the next pass retries; there is no silent fall-back to Carbon. A letter that fails its checks still waits until the next day (`letter_failed_on`).
-- The wake's first run only notes where every post stands (`taps/letters-wake.json`); delete that file and the next run seeds again. A ✍️ tap or a ✅ on a taste proposal doesn't move a post's last message, so those wait for the 10-minute pass.
+- The wake's first run only notes where every post stands (`taps/letters-wake.json`); delete that file and the next run seeds again. A ✍️ tap or a ✅ on a taste proposal doesn't move a post's last message, so those wait for the 2-minute pass.
 - The taste page is in the vault: his Obsidian edits arrive with the vault sync (up to 15 minutes); a rule added by a ✅ and an edit of his on the same lines can conflict in the sync (see `docs/VAULT.md`).
 - A Connect or resume dropped into `jobs/sources/` is read by the next pass; there is no cache to clear. Mid-2022 has no Connect.
 - The prompt is the whole design: changing the request in `writer.mjs` changes every letter. Bear compared Fable, Opus and Gemini (Hydrogen, Carbon, Argon) on 13 Nov; Opus and Argon were weaker, Carbon about level with Fable.
@@ -75,6 +75,7 @@ Writes a cover letter for a role on the [[entities/systems/job-board|job board]]
 
 ## Change log
 
+- 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: the taps pass runs every 2 minutes (was 10).
 - 2026-11-24 build/17-letters-adhoc-and-speed (`5afc61e`, `1cd0449`, `737dc41`, deployed 24 Nov): `bearnice-letters-wake` answers within a minute; 👀/✏️/🤷 reactions; history in the cached system prompt; `ms`, `cliMs`, `lagMs` in spend.jsonl; writer down retried next pass; his own pasted letter skips the word range, floor 150; letters asked for in posts without one (the MongoDB requests of 23 Nov, now answered), messages to copy, batched notes with earlier context, one-line "changed", 👍 without a model; taste list with ✅ learning.
 - 2026-11-23 build/15-discord-read-access (`544180e`, deployed 23 Nov): a request that needs the ad waits for it and runs when he pastes it (`letter_ad_request`); text attachments are part of his message; 👀 on a message the writer ignores. Fixes the IKEA post of 20 Nov, where his pasted ad was read as a note and ignored.
 - 2026-11-13 build/10-cover-letter-writer-overhaul (`bf172c5`, deployed 13 Nov): whole history in (resume and 15 Connects), rulebook and old letters, style notes and `/me/` out; Fable via Claude Code on the host (queue + `bearnoby-letters-writer`) or Gemini Carbon, switched in `config/letters.json`; Anthropic API no longer used; checks cut to format, 200-400 words, dashes and tells; always the full ad, asks him to paste it; visa line "would need visa sponsorship", green card only for US-only roles.

@@ -11,12 +11,12 @@ sourceIds:
   - repo:tools/concert-radar
   - repo:jobs/bearnice-gig-radar-scan.yaml
   - repo:agents/assistant/skills/gig-radar/SKILL.md
-updatedAt: 2026-11-11T14:00:00.000Z
+updatedAt: 2026-12-26T22:30:00.000Z
 ---
 
 # System: gig radar
 
-Keeps Bear's concert backlog as one living card per band in #gig-radar. A daily scan with no model asks Ticketmaster and Last.fm for shows near where Bear will be on each date and updates the cards; every 10 minutes the gig-cards handler of the [[entities/systems/taps|taps dispatcher]] reads his ❌ and 🎟️ and keeps the cards in step. Watched bands get pings and on-sale reminders. The [[entities/systems/runway|runway]] and the [[entities/systems/morning-brief|morning brief]] read the shows he is going to. Hub: [[entities/systems/systems|Bearnice's systems]].
+Keeps Bear's concert backlog as one living card per band in #gig-radar. A daily scan with no model asks Ticketmaster and Last.fm for shows near where Bear will be on each date and updates the cards; every 2 minutes the gig-cards handler of the [[entities/systems/taps|taps dispatcher]] reads his ❌ and 🎟️ and keeps the cards in step. Watched bands get pings and on-sale reminders. The [[entities/systems/runway|runway]] and the [[entities/systems/morning-brief|morning brief]] read the shows he is going to. Hub: [[entities/systems/systems|Bearnice's systems]].
 
 ## Files
 
@@ -31,7 +31,7 @@ Keeps Bear's concert backlog as one living card per band in #gig-radar. A daily 
 | Job | Schedule | Model | Posts to |
 |---|---|---|---|
 | `bearnice-gig-radar-scan` | `30 8 * * *`, Bear's time, timeout 15 min; runs `cards.mjs --scan` | none | #gig-radar |
-| `bearnice-taps` (handler `gig-cards`) | every 10 min | none | #gig-radar |
+| `bearnice-taps` (handler `gig-cards`) | every 2 min | none | #gig-radar |
 | `gig-onsale-<band>-<date>` | one-shot jobs the cards create with `openclaw cron add` | none | #gig-radar (a message under the card) |
 
 ## Discord
@@ -57,6 +57,7 @@ Keeps Bear's concert backlog as one living card per band in #gig-radar. A daily 
 
 ## Change log
 
+- 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: the taps pass runs every 2 minutes (was 10).
 - 2026-11-11 Note written (V3) from the repo at `c076417` and the live job list of 11 Nov.
 - 2026-11-10 Reads taps through `tools/lib/taps.mjs` and runs as the `gig-cards` handler of `bearnice-taps` (`c2189f6`, `4fb6d46`); ported to `tools/lib` (`9a58cca`).
 - 2026-11-05 Cards built in four stages: one card per band, ❌, "this weekend", watched bands and on-sale reminders, 🎟️ (`f91717a` to `35bc100`).

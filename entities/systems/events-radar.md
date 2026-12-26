@@ -13,7 +13,7 @@ sourceIds:
   - repo:jobs/bearnice-events-radar.yaml
   - repo:jobs/bearnice-events-weekend.yaml
   - repo:agents/assistant/skills/events-radar/SKILL.md
-updatedAt: 2026-11-11T14:00:00.000Z
+updatedAt: 2026-12-26T22:30:00.000Z
 ---
 
 # System: events radar
@@ -34,7 +34,7 @@ Answers "what can we go do in the next few days": one card per event in #events-
 |---|---|---|---|
 | `bearnice-events-radar` | `30 9 * * *`, Bear's time, timeout 30 min | `deepseek/deepseek-flash`, thinking high | #events-radar (final reply is `NO_REPLY`) |
 | `bearnice-events-weekend` | `30 16 * * 5`, Bear's time; `scan.mjs --weekend --post` | none | #events-radar |
-| `bearnice-taps` (handler `events`) | every 10 min; `scan.mjs --check` | none | #events-radar |
+| `bearnice-taps` (handler `events`) | every 2 min; `scan.mjs --check` | none | #events-radar |
 
 `/events_now` (skill `events-now`) runs the daily job now.
 
@@ -62,6 +62,7 @@ Answers "what can we go do in the next few days": one card per event in #events-
 
 ## Change log
 
+- 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: the taps pass runs every 2 minutes (was 10).
 - 2026-11-11 Note written (V3) from the repo at `c076417` and the live job list of 11 Nov.
 - 2026-11-10 Job moved to a file (`562a84d`), pinned to DeepSeek (`046dba1`), taps through `tools/lib/taps.mjs` and the `events` handler of `bearnice-taps` (`c2189f6`).
 - 2026-11-05 Stage 3 and 4: Friday roundup, today and tomorrow in the brief, the `/events/` page (`64ff032`, `22102b0`).
