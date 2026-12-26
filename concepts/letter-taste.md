@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-11-24T00:00:00.000Z
+updatedAt: 2026-12-26T21:54:40.488Z
 ---
 
 # Letter taste
@@ -23,6 +23,7 @@ Bear's standing preferences for everything the letters writer writes for him: co
 - My Python Twitch desktop toolkit is not AI or LLM work; never present it as such.
 - Don't over-claim: no stretching what I did to fit the ad.
 - When my own AI tool use is relevant, frame it as real enthusiasm (I build things with Claude Code, so I believe in the mission), not as professional expertise.
+- Lead with the fact that best matches the role, and tie every other fact to the ad; no stand-alone facts.
 
 ## Notes
 <!-- openclaw:human:start -->
