@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-12-26T22:58:46.778Z
+updatedAt: 2026-12-26T23:22:40.254Z
 ---
 
 # Letter taste
@@ -27,6 +27,7 @@ Bear's standing preferences for everything the letters writer writes for him: co
 - Don't describe my fit as "the closest match in my background" or with similar hedges that concede ground; state the match directly.
 - Never point at the ad in the letter ("your ad asks for", "as you describe"); tie facts to the role without mentioning the ad.
 - Say I owned a product area (platform logs and metrics) through every life-cycle stage, never that I "managed a product".
+- When describing Bearnadette, don't mention "tool calling with human approval"; say it runs on DeepSeek instead.
 
 ## Notes
 <!-- openclaw:human:start -->
