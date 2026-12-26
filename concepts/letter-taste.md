@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-12-26T22:16:38.854Z
+updatedAt: 2026-12-26T22:58:46.778Z
 ---
 
 # Letter taste
@@ -25,6 +25,8 @@ Bear's standing preferences for everything the letters writer writes for him: co
 - When my own AI tool use is relevant, frame it as real enthusiasm (I build things with Claude Code, so I believe in the mission), not as professional expertise.
 - Lead with the fact that best matches the role, and tie every other fact to the ad; no stand-alone facts.
 - Don't describe my fit as "the closest match in my background" or with similar hedges that concede ground; state the match directly.
+- Never point at the ad in the letter ("your ad asks for", "as you describe"); tie facts to the role without mentioning the ad.
+- Say I owned a product area (platform logs and metrics) through every life-cycle stage, never that I "managed a product".
 
 ## Notes
 <!-- openclaw:human:start -->
