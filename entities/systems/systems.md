@@ -8,7 +8,7 @@ aliases:
   - systems index
 sourceIds:
   - repo:docs/VAULT.md
-updatedAt: 2026-12-29T16:06:08.000Z
+updatedAt: 2026-12-29T16:40:00.000Z
 ---
 
 # Bearnice's systems
@@ -33,7 +33,7 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 - [[entities/systems/runway|Runway]]: where Bear will be, his stay clocks, travel decisions. Job `bearnice-runway`.
 - [[entities/systems/morning-brief|Morning brief]]: the 10:00 post in #daily-brief. Job `bearnice-morning-brief`.
 - [[entities/systems/heartbeat|Heartbeat]]: her check-in every 2 hours (mail, To Do, trips, builds). Job `heartbeat-assistant`.
-- [[entities/systems/upgrades-and-builds|Upgrades and builds]]: Bear's requests become briefs; the build runner builds them (the Sunday ideas run was retired on 18 Dec 2026). Root cron `builder/runner.py`.
+- [[entities/systems/upgrades-and-builds|Upgrades and builds]]: Bear's requests become briefs; the build runner builds them (the Sunday ideas run was retired on 18 Dec 2026). Root cron `builder/runner.py`, every minute.
 - [[entities/systems/models-and-spend|Models and spend]]: which model runs each part, what it costs at API rates, and what it would cost on the other current models. No job of its own.
 - [[entities/systems/taps|Taps dispatcher]]: one pass every 2 minutes over Bear's taps on all cards. Job `bearnice-taps`.
 - [[entities/systems/memory-and-vault|Memory and vault]]: `MEMORY.md`, daily notes, dreaming, this vault and its sync. Job `Memory Dreaming Promotion`, `bearnoby-vault-sync.timer`.
@@ -51,6 +51,7 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 
 ## Change log
 
+- 2026-12-29 build/27-runner-polling: the upgrades line says the runner runs every minute.
 - 2026-12-29 build/26-letter-revision-memory: the cover letters line says each post is one conversation.
 - 2026-12-29 build/25-split-job-feed: the job feed line names its two channels.
 - 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: the taps line says every 2 minutes.

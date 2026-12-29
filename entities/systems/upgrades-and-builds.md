@@ -13,7 +13,7 @@ sourceIds:
   - repo:agents/assistant/skills/upgrades/SKILL.md
   - repo:builder/runner.py
   - repo:builder/BUILDER.md
-updatedAt: 2026-12-26T12:00:00.000Z
+updatedAt: 2026-12-29T16:40:00.000Z
 ---
 
 # System: upgrades and builds
@@ -31,7 +31,7 @@ Bear asks Bearnice in the DM for a new system or feature; she writes it up as a 
 
 | Job | Schedule | Model | Posts to |
 |---|---|---|---|
-| root cron `builder/runner.py` | every 10 min, installed by `builder/install.sh` | Claude Code per brief | Bear's DM (permission-prompt notice only) |
+| root cron `builder/runner.py` | every minute (every 10 until 29 Dec 2026), installed by `builder/install.sh` | Claude Code per brief | Bear's DM (permission-prompt notice only) |
 
 ## Discord
 
@@ -45,12 +45,14 @@ Bear's DM only. He asks for a system there, or answers an idea already in `ideas
 
 - `docker exec openclaw-gateway openclaw cron list --all --json` has no `bearnice-upgrades` (retired).
 - The first line of each file in `plans/` is the status; `plans/queue.md` is the order.
-- On the host, read-only: `ls /root/builder`, the keys of `/root/builder/state.json` (`current`, `sessions`, `notified`), and `crontab -l | grep runner`. The runner runs only while `/root/builder/enabled` exists. The `builder` section of `/ops/` shows the session; a session with no pid raises an ops alert.
+- On the host, read-only: `ls /root/builder`, the keys of `/root/builder/state.json` (`current`, `sessions`, `notified`), and `crontab -l | grep runner`. The runner runs only while `/root/builder/enabled` exists. A change of status or queue is picked up within about a minute; idle rounds write nothing to `runner.log`, so the log only shows starts, stops and alerts. The `builder` section of `/ops/` shows the session; a session with no pid raises an ops alert.
 
 ## Gotchas
 
 - **8-hour idle retire.** Claude Code retires a session waiting at a prompt for 8 hours and takes it offline in the app, though `claude agents --json` still lists it with no pid. The runner pins each session it starts (`pins.json`) and counts a listed session as running only if it has a pid. A dead session is marked `stalled`.
 - **Permission prompts do not reach his phone.** A session stuck on one waits for a terminal; the runner DMs Bear once per prompt with how to clear it. Sessions are told to avoid prompts (Claude Code's own worktree tool, no worktrees elsewhere).
+- **Cost of a round.** About 0.1 s and no model call: the first lines of the briefs, `claude auth status`, and `claude agents --json` while a session is open (each a short connection to Anthropic, not billed). Only a `queued` or `resume` brief starts a Claude Code session. One round at a time (`/root/builder/lock`); a round that finds it held exits, so a slow start (up to about 3 minutes) never overlaps the next.
+- **Process gone.** A session listed with no pid gets 10 minutes (`GONE_GRACE` in `runner.py`) to come back, for a Claude Code update restart, before its brief is marked `stalled`.
 - **Model per brief.** A `model: sonnet` (or `opus`, `haiku`, or a plain model id) line under the status beats the `BUILDER_MODEL` environment variable, which beats the default `claude-opus-5-5`; effort is `BUILDER_EFFORT`, default high. Mechanical briefs take sonnet; design work leaves the line out. Anything else is ignored with a warning.
 - A build changes repo files in its own worktree and live data in place; it merges and deploys only after Bear says so in the session.
 - Builder sessions run on Bear's Claude subscription (Claude Code), not an API key: about $35 of Opus 5.5 at API rates over the 30 days to 18 Dec 2026 (4 briefs). See [[entities/systems/models-and-spend|Models and spend]].
@@ -58,6 +60,7 @@ Bear's DM only. He asks for a system there, or answers an idea already in `ideas
 
 ## Change log
 
+- 2026-12-29 build/27-runner-polling: the runner polls every minute instead of every 10; a session with no process gets a fixed 10-minute grace before it is stalled; the logged-out DM and the skill say "within a minute" (`7081cce`).
 - 2026-12-18 build/22-model-audit: weekly upgrades run (`bearnice-upgrades`) and `/upgrades` retired; the skill keeps briefs from Bear's requests and the builds (`51ff749`).
 - 2026-11-11 Note written (V3) from the repo at `c076417` and the live job list of 11 Nov.
 - 2026-11-11 Build sessions read and update the system notes first and last (`ae97ee5`).
