@@ -11,7 +11,7 @@ sourceIds:
   - repo:tools/taps
   - repo:tools/lib/taps.mjs
   - repo:jobs/bearnice-taps.yaml
-updatedAt: 2026-12-26T22:30:00.000Z
+updatedAt: 2026-12-29T15:10:00.000Z
 ---
 
 # System: taps dispatcher
@@ -22,7 +22,7 @@ One pass every 2 minutes, no model, over Bear's taps (reactions) on every card t
 
 - Repo `tools/taps/taps.mjs` (the dispatcher; `HANDLERS` lists them in pass order) and `tools/taps/README.md` (handler table, limits, locks, exit status, the behaviour kept from the four pollers). Tests in `tools/taps/test/`, offline with fake handlers.
 - Repo `tools/lib/taps.mjs`: the one way to read taps (`recentMessages`, `ownerTapped`, `botReacted`, `reactionCounts`, `cachedMessage`). A tap counts only when the count is above the bot's own reaction and Bear is among the reactors.
-- Repo `jobs/bearnice-taps.yaml`: `every: 2m` (10m until 26 Dec 2026), command `node /home/node/tools/taps/taps.mjs`, channels #gig-radar, #events-radar, #job-hunt, #job-board.
+- Repo `jobs/bearnice-taps.yaml`: `every: 2m` (10m until 26 Dec 2026), command `node /home/node/tools/taps/taps.mjs`, channels #gig-radar, #events-radar, #software-jobs, #product-jobs, #job-board.
 - Her workspace `taps/` (or `TAPS_DIR`): `state.json` (failure streaks per handler) and `<handler>.lock`.
 
 ## Jobs
@@ -60,6 +60,7 @@ The systems behind them: [[entities/systems/gig-radar|Gig radar]], [[entities/sy
 
 ## Change log
 
+- 2026-12-29 build/25-split-job-feed: the job board handler reads #software-jobs (was #job-hunt) and #product-jobs.
 - 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: every 2 minutes instead of 10 (Bear's call; no model, so no cost); the job board handler enforces the 10-star cap.
 - 2026-11-24 build/17-letters-adhoc-and-speed: a second, 1-minute job, `bearnice-letters-wake`, runs the letters watch for posts with a new message between passes; it shares the `letters` handler's lock (`taps/letters.lock`), so the two never run the letters at once. See [[entities/systems/cover-letters|Cover letters]].
 - 2026-11-13 build/10-cover-letter-writer-overhaul: the `letters` handler now writes through Fable (Claude Code on the host, via `jobs/letters/queue/`) or Gemini Carbon; see [[entities/systems/cover-letters|Cover letters]].

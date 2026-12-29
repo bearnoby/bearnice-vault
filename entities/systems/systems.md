@@ -8,7 +8,7 @@ aliases:
   - systems index
 sourceIds:
   - repo:docs/VAULT.md
-updatedAt: 2026-12-26T22:30:00.000Z
+updatedAt: 2026-12-29T15:10:00.000Z
 ---
 
 # Bearnice's systems
@@ -25,7 +25,7 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 
 ## The notes
 
-- [[entities/systems/job-feed|Job feed]]: jobs found, graded and carded in #job-hunt. Job `bearnice-job-sources`.
+- [[entities/systems/job-feed|Job feed]]: jobs found, graded and carded in #software-jobs and #product-jobs (one channel per role family, one board). Job `bearnice-job-sources`.
 - [[entities/systems/job-board|Job board]]: taps to statuses, the #job-board forum, follow-ups, the job hunt page. Jobs `bearnice-taps`, `bearnice-job-board-followups`.
 - [[entities/systems/cover-letters|Cover letters]]: letters on request in board posts, written by Fable (Claude Code) or Gemini Carbon from his resume, Connects and the ad; PDFs on his letterhead. Jobs `bearnice-taps`, `bearnice-letters-wake`, host unit `bearnoby-letters-writer`; his taste rules in [[concepts/letter-taste|Letter taste]].
 - [[entities/systems/gig-radar|Gig radar]]: one living card per band in #gig-radar, on-sale reminders. Jobs `bearnice-gig-radar-scan`, `bearnice-taps`.
@@ -51,6 +51,7 @@ One note per system Bearnice runs: what it does, its files, jobs and channels, h
 
 ## Change log
 
+- 2026-12-29 build/25-split-job-feed: the job feed line names its two channels.
 - 2026-12-26 build/23-arbeitnow-sponsorship-and-reset: the taps line says every 2 minutes.
 - 2026-12-18 build/22-model-audit: Models and spend note added; the upgrades line drops the Sunday run.
 - 2026-11-24 build/17-letters-adhoc-and-speed: cover letters line names the wake job and the taste page.
