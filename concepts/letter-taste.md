@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-12-29T14:43:37.211Z
+updatedAt: 2026-12-29T15:17:32.237Z
 ---
 
 # Letter taste
@@ -30,6 +30,7 @@ Bear's standing preferences for everything the letters writer writes for him: co
 - When describing Bearnadette, don't mention "tool calling with human approval"; say it runs on DeepSeek instead.
 - Don't bridge my experience to the role with announcing sentences like "That is the work this team does"; make the connection without declaring it.
 - Don't make "I am applying for the X position" the first sentence; open with a hook that works the role name in, and cut padding sentences that state nothing.
+- Open with a paragraph that sells the fit, then give the evidence; no team jargon like "cut line", no tell-don't-show wrap-ups like "a problem I know well", and no "saying plainly".
 
 ## Notes
 <!-- openclaw:human:start -->
