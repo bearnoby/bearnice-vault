@@ -7,7 +7,7 @@ aliases:
   - writing taste
 sourceIds:
   - repo:tools/letters/taste.mjs
-updatedAt: 2026-12-29T15:17:32.237Z
+updatedAt: 2026-12-29T15:38:32.000Z
 ---
 
 # Letter taste
@@ -16,21 +16,21 @@ Bear's standing preferences for everything the letters writer writes for him: co
 
 ## Taste
 
-- Don't open with "I applied because" or any other throat-clearing; say what I'm applying for and get to the point.
+- Don't open with "I applied because" or any other throat-clearing; get to the point.
 - No phrasing nobody would say out loud (like "making scheduled AI-driven work run reliably"). Write it the way a person talks, not as a sales pitch.
 - "Why us" and "what caught your attention" answers are warm and about the company and what it makes: why I'd want to work there. Not a pitch of my skills.
 - A "message to the hiring team" is logistics first (where I am, work permit, when I'm available), then a brief bridge of skills and motivation, in a human tone.
 - My Python Twitch desktop toolkit is not AI or LLM work; never present it as such.
 - Don't over-claim: no stretching what I did to fit the ad.
 - When my own AI tool use is relevant, frame it as real enthusiasm (I build things with Claude Code, so I believe in the mission), not as professional expertise.
-- Lead with the fact that best matches the role, and tie every other fact to the ad; no stand-alone facts.
+- In the evidence, put the fact that best matches the role first, and tie every other fact to the role; no stand-alone facts.
 - Don't describe my fit as "the closest match in my background" or with similar hedges that concede ground; state the match directly.
 - Never point at the ad in the letter ("your ad asks for", "as you describe"); tie facts to the role without mentioning the ad.
 - Say I owned a product area (platform logs and metrics) through every life-cycle stage, never that I "managed a product".
 - When describing Bearnadette, don't mention "tool calling with human approval"; say it runs on DeepSeek instead.
 - Don't bridge my experience to the role with announcing sentences like "That is the work this team does"; make the connection without declaring it.
-- Don't make "I am applying for the X position" the first sentence; open with a hook that works the role name in, and cut padding sentences that state nothing.
-- Open with a paragraph that sells the fit, then give the evidence; no team jargon like "cut line", no tell-don't-show wrap-ups like "a problem I know well", and no "saying plainly".
+- Open with a paragraph that sells the fit and works the role name in as a hook (never "I am applying for the X position" as the first sentence), then give the evidence. Cut padding sentences that state nothing.
+- No team jargon like "cut line", no tell-don't-show wrap-ups like "a problem I know well", and no "saying plainly".
 
 ## Notes
 <!-- openclaw:human:start -->
