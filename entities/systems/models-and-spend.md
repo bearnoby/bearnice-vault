@@ -14,7 +14,7 @@ sourceIds:
   - repo:tools/job-sources/grade.mjs
   - repo:tools/letters/writer.mjs
   - repo:tools/ops/report.mjs
-updatedAt: 2026-12-26T12:00:00.000Z
+updatedAt: 2026-12-30T20:10:00.000Z
 ---
 
 # System: models and spend
@@ -26,7 +26,7 @@ Which model runs each part of Bearnice, what each part costs at API rates, and w
 | Part | Model | Set in | 30 days, at API rates |
 |---|---|---|---|
 | DM chat (and her one-off reminders) | `anthropic/claude-sonnet-5-5`, thinking medium | `config/openclaw.json`, the assistant's `model` | $13.07, 128 turns |
-| Job grading ([[entities/systems/job-feed|Job feed]]) | Sonnet 5.5, low effort, Batch API | `tools/job-sources/grade.mjs` | about $6.41 |
+| Job grading ([[entities/systems/job-feed|Job feed]]) | Sonnet 5.5, low effort, Batch API, one ad per request with his resumes in the cached prompt (since 30 Dec 2026: about $0.0035 a job, roughly 3 times the old cost) | `tools/job-sources/grade.mjs` | about $6.41 (before the change) |
 | Heartbeat ([[entities/systems/heartbeat|Heartbeat]]) | `deepseek/deepseek-v4-flash` (served as V4.1 Flash-1214), thinking low | the assistant's `heartbeat.model` | $1.76, 361 runs |
 | Events radar ([[entities/systems/events-radar|Events radar]]) | `deepseek/deepseek-flash`, thinking high | `jobs/bearnice-events-radar.yaml` | $1.72 |
 | Job board follow-ups ([[entities/systems/job-board|Job board]]) | `deepseek/deepseek-flash`, thinking high | `jobs/bearnice-job-board-followups.yaml` | $0.75 |
@@ -105,6 +105,7 @@ He hasn't decided on any swap. A swap would be its own brief, with a quality tes
 
 ## Change log
 
+- 2026-12-30 build/28-grader-product-fit: job grading sends one ad per request with both resumes in the prompt; a full regrade of the pool cost $12.20.
 - 2026-12-18 build/22-model-audit: note written from the audit; weekly upgrades run (Opus 5.5, $4.55 in the 30 days) retired the same day.
 
 ## Notes
